@@ -36,6 +36,8 @@ node scripts/genera-immagini.mjs   # rigenera icone e immagine social (solo se c
 
 ## Sicurezza
 
+- **Il repository è pubblico** (il piano gratuito di Netlify non pubblica repository privati di un'organizzazione): non inserire mai password, chiavi, dati di clienti o documenti interni.
+
 - Content Security Policy rigida in `netlify.toml`: niente script, stili o risorse esterne. Non aggiungere stili `style="..."` né script in linea: `npm run check` li segnala.
 - Caratteri ospitati sul sito (nessuna chiamata a Google Fonts), nessun tracciamento, nessun cookie di profilazione.
 - Modulo con campo trappola anti-spam e filtro spam di Netlify; le foto vengono ridotte nel browser prima dell'invio (limite Netlify: 8 MB per invio).
