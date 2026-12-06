@@ -1,0 +1,23 @@
+---
+import IconaChat from './IconaChat.astro';
+import { AZIENDA, whatsappUrl, haWhatsapp } from '../lib/sito';
+interface Props { numero?: string; titolo?: string }
+const {
+  numero = '',
+  titolo = 'Entro due ore da Milano, ogni giorno. Oltre? Presentaci il tuo lavoro.',
+} = Astro.props;
+---
+<section class="section section--dark" aria-labelledby="banda-titolo">
+  <div class="wrap banda">
+    <div class="banda__testo">
+      <p class="eyebrow">{numero ? `${numero} — Dove lavoriamo` : 'Dove lavoriamo'}</p>
+      <h2 class="h2" id="banda-titolo">{titolo}</h2>
+      <p class="text">Per appalti o forniture di più scale ci spostiamo in tutta Italia. Abbiamo ogni documento necessario per l'ingresso in cantiere. Gestiamo autogru, carrelli elevatori e occupazione del suolo pubblico.</p>
+    </div>
+    <div class="banda__azioni">
+      <a href="/richiedi-un-montaggio/" class="btn btn--accent btn--block">Richiedi un montaggio →</a>
+      <a href={whatsappUrl()} class="btn btn--wa btn--block" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+      <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>
+    </div>
+  </div>
+</section>

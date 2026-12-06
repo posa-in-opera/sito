@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { getLavori } from '../lib/sito';
+
+const lavori = await getLavori();
+const voci = [
+  { nome: 'Privati', url: '/privati/' },
+  { nome: 'Rivenditori e scalifici', url: '/rivenditori-e-scalifici/' },
+  { nome: 'Scale che montiamo', url: '/scale-che-montiamo/' },
+  ...(lavori.length ? [{ nome: 'Lavori', url: '/lavori/' }] : []),
+  { nome: 'Domande', url: '/domande-frequenti/' },
+];
+const attuale = Astro.url.pathname;
+const corrente = (url: string) => (attuale.startsWith(url) ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a href="/" class="logo" aria-label="Posa in Opera, torna alla home">
+      <Logo dimensione={36} />
+      <span class="logo__testo">Posa in Opera</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Menu principale">
+      {voci.map((v) => <a href={v.url} aria-current={corrente(v.url)}>{v.nome}</a>)}
+      <a href="/richiedi-un-montaggio/" class="btn btn--dark">Richiedi un montaggio</a>
+    </nav>
+
+    <details class="menu-mobile">
+      <summary aria-label="Apri il menu">Menu</summary>
+      <nav class="menu-mobile__pannello" aria-label="Menu principale per telefono">
+        {voci.map((v) => <a href={v.url} aria-current={corrente(v.url)}>{v.nome}</a>)}
+        <a href="/richiedi-un-montaggio/" class="btn btn--accent btn--block">Richiedi un montaggio</a>
+      </nav>
+    </details>
+  </div>
+</header>

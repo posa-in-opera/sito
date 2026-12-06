@@ -1,0 +1,127 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FaqLista from '../components/FaqLista.astro';
+import BandaContatti from '../components/BandaContatti.astro';
+import IconaChat from '../components/IconaChat.astro';
+import CartaLavoro from '../components/CartaLavoro.astro';
+import fotoHero from '../assets/home/scala-sbalzo-vetro.jpg';
+import { AZIENDA, TIPOLOGIE, faqPer, schemaFaq, getLavori, whatsappUrl, haWhatsapp } from '../lib/sito';
+
+const faqHome = faqPer('home');
+const lavori = (await getLavori())
+  .sort((a, b) => Number(b.data.inEvidenza) - Number(a.data.inEvidenza))
+  .slice(0, 3);
+---
+<Base
+  titolo="Montaggio scale a Milano e in Lombardia | Posa in Opera"
+  descrizione="Montaggio di scale di ogni tipo e produttore: a chiocciola, a sbalzo, a giorno, in kit. 4 squadre, 20 anni di esperienza, garanzia 12 mesi. Milano e Lombardia."
+  schema={[schemaFaq(faqHome)]}
+>
+  <section class="wrap hero" aria-labelledby="titolo-home">
+    <div class="hero__testo">
+      <p class="eyebrow eyebrow--lg">01 — Montaggio scale · Milano · Lombardia · Italia</p>
+      <h1 class="h1" id="titolo-home">Montiamo scale.<br />Di ogni tipo.</h1>
+      <p class="lead">A rampe, a giorno, a chiocciola, a sbalzo. Di qualsiasi produttore. {AZIENDA.squadre === 4 ? 'Quattro' : AZIENDA.squadre} squadre specializzate, una giornata di lavoro per la maggior parte delle scale. Lavoriamo ogni giorno entro due ore da Milano. Oltre, per cantieri complessi.</p>
+      <div class="btn-row">
+        <a href="/richiedi-un-montaggio/" class="btn btn--accent">Richiedi un montaggio →</a>
+        <a href={whatsappUrl()} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+      </div>
+    </div>
+    <figure class="hero__foto">
+      <Picture
+        src={fotoHero}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 1044]}
+        sizes="(min-width: 900px) 46vw, 100vw"
+        alt="Scala a sbalzo con gradini bianchi illuminati e parapetto in vetro in un soggiorno"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
+
+  <section class="numeri" aria-label="Posa in Opera in numeri">
+    <div class="wrap numeri__griglia">
+      <div class="numero"><p class="numero__valore">{AZIENDA.anniEsperienza}</p><p class="numero__etichetta">anni di montaggi</p></div>
+      <div class="numero"><p class="numero__valore">Migliaia</p><p class="numero__etichetta">di scale montate</p></div>
+      <div class="numero"><p class="numero__valore">{AZIENDA.squadre}</p><p class="numero__etichetta">squadre specializzate</p></div>
+      <div class="numero"><p class="numero__valore">{AZIENDA.garanziaMesi} mesi</p><p class="numero__etichetta">di garanzia sul montaggio · assicurati RC</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="per-chi">
+    <p class="eyebrow" id="per-chi">02 — Per chi lavoriamo</p>
+    <div class="griglia-2 mt-32">
+      <a href="/privati/" class="scheda scheda--dark">
+        <span class="scheda__etichetta">Privati</span>
+        <h2 class="scheda__titolo">Ho comprato una scala</h2>
+        <span class="scheda__testo">In un negozio, online o in kit. Ci mandi foto e misure, ti diamo prezzo e data, la montiamo noi.</span>
+        <span class="scheda__cta">Richiedi il montaggio →</span>
+      </a>
+      <a href="/rivenditori-e-scalifici/" class="scheda scheda--light">
+        <span class="scheda__etichetta">Rivenditori e scalifici</span>
+        <h2 class="scheda__titolo">Vendo scale</h2>
+        <span class="scheda__testo">Una squadra di montaggio affidabile per i vostri clienti e i vostri cantieri. Riceviamo la merce dal produttore, la teniamo a magazzino e la consegniamo in cantiere, con tutta la documentazione per l'ingresso.</span>
+        <span class="scheda__cta">Diventa partner →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="come-funziona">
+    <div class="wrap split">
+      <div class="split__intro">
+        <p class="eyebrow">03 — Come funziona</p>
+        <h2 class="h2" id="come-funziona">Dalla foto alla scala montata</h2>
+        <p class="text">L'assistenza muraria resta a carico del cliente: lo diciamo subito, così non ci sono sorprese.</p>
+      </div>
+      <ol class="passi">
+        <li class="passo"><p class="passo__num">01</p><h3 class="passo__titolo">Mandi foto e planimetria</h3><p class="passo__testo">Dal telefono, in due minuti. Piano, ascensore, ZTL e parcheggio.</p></li>
+        <li class="passo"><p class="passo__num">02</p><h3 class="passo__titolo">Ricevi il preventivo</h3><p class="passo__testo">Se serve, veniamo a fare il rilievo delle misure.</p></li>
+        <li class="passo"><p class="passo__num">03</p><h3 class="passo__titolo">Fissiamo la data</h3><p class="passo__testo">Per una scala piccola anche in pochi giorni.</p></li>
+        <li class="passo"><p class="passo__num">04</p><h3 class="passo__titolo">Montiamo</h3><p class="passo__testo">Di solito in una giornata. Smontaggio e smaltimento della vecchia scala su richiesta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="cosa-montiamo">
+    <div class="testata-sezione">
+      <div>
+        <p class="eyebrow">04 — Cosa montiamo</p>
+        <h2 class="h2" id="cosa-montiamo">Ogni tipo di scala</h2>
+      </div>
+      <a href="/scale-che-montiamo/" class="link-arrow">Tutte le tipologie →</a>
+    </div>
+    <ul class="tipologie">
+      {TIPOLOGIE.map((t) => <li><a href={`/scale-che-montiamo/#${t.id}`}>{t.nome} <span aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </section>
+
+  {lavori.length > 0 && (
+    <section class="section wrap" aria-labelledby="lavori-recenti">
+      <div class="testata-sezione">
+        <div>
+          <p class="eyebrow">Lavori recenti</p>
+          <h2 class="h2" id="lavori-recenti">Dai nostri cantieri</h2>
+        </div>
+        <a href="/lavori/" class="link-arrow">Tutti i lavori →</a>
+      </div>
+      <div class="griglia-lavori">
+        {lavori.map((l) => <CartaLavoro lavoro={l} />)}
+      </div>
+    </section>
+  )}
+
+  <BandaContatti numero="05" />
+
+  <section class="section wrap" aria-labelledby="domande">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">06 — Domande frequenti</p>
+        <h2 class="h2" id="domande">Prima di chiamarci</h2>
+        <a href="/domande-frequenti/" class="link-arrow">Tutte le domande →</a>
+      </div>
+      <FaqLista voci={faqHome} />
+    </div>
+  </section>
+</Base>

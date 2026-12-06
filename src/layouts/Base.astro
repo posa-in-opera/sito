@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BarraMobile from '../components/BarraMobile.astro';
+import Briciole from '../components/Briciole.astro';
+import { SITO, schemaAzienda, schemaSito, schemaBriciole } from '../lib/sito';
+
+interface Props {
+  titolo: string;
+  descrizione: string;
+  noindex?: boolean;
+  briciole?: { nome: string; url: string }[];
+  schema?: Record<string, unknown>[];
+  immagine?: string;
+  tipoOg?: 'website' | 'article';
+  barraMobile?: boolean;
+}
+
+const {
+  titolo,
+  descrizione,
+  noindex = false,
+  briciole,
+  schema = [],
+  immagine = '/og-posa-in-opera.jpg',
+  tipoOg = 'website',
+  barraMobile = true,
+} = Astro.props;
+
+const canonico = new URL(Astro.url.pathname, SITO).href;
+const immagineAssoluta = new URL(immagine, SITO).href;
+
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    schemaAzienda(),
+    schemaSito(),
+    { '@type': 'WebPage', '@id': `${canonico}#pagina`, url: canonico, name: titolo, description: descrizione, inLanguage: 'it-IT', isPartOf: { '@id': `${SITO}/#sito` }, about: { '@id': `${SITO}/#azienda` } },
+    ...(briciole ? [schemaBriciole(briciole)] : []),
+    ...schema,
+  ],
+};
+// Evita che il JSON possa chiudere il tag <script>.
+const jsonLd = JSON.stringify(grafo).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titolo}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonico} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta name="theme-color" content="#16181A" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Informazioni per assistenti AI" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Posa in Opera" />
+    <meta property="og:title" content={titolo} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={immagineAssoluta} />
+    <meta property="og:image:alt" content="Posa in Opera, montaggio scale" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+    <slot name="head" />
+  </head>
+  <body class={barraMobile ? 'con-barra' : undefined}>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    {briciole && <Briciole voci={briciole} />}
+    <main id="contenuto">
+      <slot />
+    </main>
+    <Footer />
+    {barraMobile && <BarraMobile />}
+  </body>
+</html>

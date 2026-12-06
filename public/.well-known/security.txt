@@ -1,0 +1,4 @@
+Contact: mailto:montaggi@posainopera.eu
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: it, en
+Canonical: https://posainopera.eu/.well-known/security.txt

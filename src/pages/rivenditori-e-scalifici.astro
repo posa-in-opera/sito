@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqLista from '../components/FaqLista.astro';
+import IconaChat from '../components/IconaChat.astro';
+import { AZIENDA, faqPer, schemaFaq, schemaServizio, whatsappUrl, haWhatsapp } from '../lib/sito';
+
+const faq = faqPer('rivenditori');
+const titolo = 'Montaggio scale per rivenditori e scalifici | Posa in Opera';
+const descrizione = 'Squadre di montaggio per rivenditori e scalifici: ogni produttore, ricevimento merce, deposito, consegna in cantiere, documenti per l\'ingresso, autogru e suolo pubblico.';
+const testoWa = 'Ciao, siamo un rivenditore/scalificio e vorremmo parlare di una collaborazione per i montaggi.';
+---
+<Base
+  titolo={titolo}
+  descrizione={descrizione}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Rivenditori e scalifici', url: '/rivenditori-e-scalifici/' }]}
+  schema={[schemaServizio('Montaggio scale per rivenditori e scalifici', descrizione, '/rivenditori-e-scalifici/', 'Rivenditori e scalifici'), schemaFaq(faq)]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Per rivenditori e scalifici</p>
+    <h1 class="h1 h1--page">Voi vendete la scala. Noi la portiamo in cantiere e la montiamo.</h1>
+    <p class="lead">{AZIENDA.squadre === 4 ? 'Quattro' : AZIENDA.squadre} squadre specializzate e circa {AZIENDA.anniEsperienza} anni di montaggi, su scale di qualsiasi produttore. Una squadra affidabile per i vostri clienti e i vostri cantieri, dalla merce in arrivo alla scala finita.</p>
+    <div class="btn-row">
+      <a href="/richiedi-un-montaggio/" class="btn btn--accent">Presentaci il tuo lavoro →</a>
+      <a href={whatsappUrl(testoWa)} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="section section--white" aria-labelledby="servizi-b2b">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="servizi-b2b">Cosa offriamo a rivenditori e scalifici</h2>
+      <div class="griglia-3">
+        <div class="stack">
+          <p class="eyebrow">01 — Montaggio</p>
+          <h3 class="h3">Ogni tipo di scala, ogni produttore</h3>
+          <ul class="lista-check">
+            <li>Scale a rampe, a giorno, a chiocciola, a sbalzo, in kit</li>
+            <li>Ringhiere e parapetti in vetro e metallo</li>
+            <li>Rilievo misure e smontaggio della scala esistente, su richiesta</li>
+            <li>Garanzia di {AZIENDA.garanziaMesi} mesi sul montaggio, assicurazione RC</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <p class="eyebrow">02 — Logistica</p>
+          <h3 class="h3">Dalla spedizione al cantiere</h3>
+          <ul class="lista-check">
+            <li>Ricevimento della merce spedita dal produttore</li>
+            <li>Deposito nel nostro magazzino e giacenza, se serve</li>
+            <li>Consegna in cantiere insieme alla squadra di montaggio</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <p class="eyebrow">03 — Cantiere</p>
+          <h3 class="h3">Pronti per l'ingresso</h3>
+          <ul class="lista-check">
+            <li>Ogni documento necessario per l'ingresso in cantiere</li>
+            <li>Prenotazione di autogru e carrelli elevatori</li>
+            <li>Pratiche per l'occupazione del suolo pubblico</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="zona-b2b">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">Zona</p>
+        <h2 class="h2" id="zona-b2b">Entro due ore da Milano, ogni giorno</h2>
+      </div>
+      <div class="prose">
+        <p>La nostra base è a Milano. Lavoriamo ogni giorno a Milano, in provincia e in Lombardia, entro circa due ore di viaggio.</p>
+        <p>Oltre questa distanza ci spostiamo per cantieri complessi, appalti o forniture con un numero di scale che giustifichi la trasferta, in tutta Italia.</p>
+        <p><strong>Presentaci il tuo lavoro:</strong> scegli "Rivenditore o scalificio" nella <a href="/richiedi-un-montaggio/">richiesta online</a>, oppure scrivici a <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="faq-b2b">
+    <div class="wrap split">
+      <div class="split__intro">
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 class="h2" id="faq-b2b">Per chi vende scale</h2>
+      </div>
+      <FaqLista voci={faq} />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import { AZIENDA, INDIRIZZO_RIGA, haTelefono, telHref, haWhatsapp, whatsappUrl, getLavori } from '../lib/sito';
+const lavori = await getLavori();
+const anno = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__griglia">
+      <div>
+        <a href="/" class="logo" aria-label="Posa in Opera, torna alla home">
+          <Logo dimensione={32} />
+          <span class="logo__testo">Posa in Opera</span>
+        </a>
+        <p class="small site-footer__descr">Montaggio di scale di ogni tipo e di qualsiasi produttore. Milano e Lombardia ogni giorno, il resto d'Italia per cantieri complessi.</p>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <ul>
+          <li><a href="/richiedi-un-montaggio/">Richiedi un montaggio</a></li>
+          <li><a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a></li>
+          {haTelefono && <li><a href={telHref}>{AZIENDA.telefono}</a></li>}
+          {haWhatsapp && <li><a href={whatsappUrl()} rel="noopener">Scrivici su WhatsApp</a></li>}
+          <li>{INDIRIZZO_RIGA}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pagine</h2>
+        <ul>
+          <li><a href="/privati/">Montaggio scale per privati</a></li>
+          <li><a href="/rivenditori-e-scalifici/">Per rivenditori e scalifici</a></li>
+          <li><a href="/scale-che-montiamo/">Scale che montiamo</a></li>
+          {lavori.length > 0 && <li><a href="/lavori/">Lavori</a></li>}
+          <li><a href="/domande-frequenti/">Domande frequenti</a></li>
+          <li><a href="/garanzia/">Garanzia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <span>© {anno} {AZIENDA.ragioneSociale} · {INDIRIZZO_RIGA}{AZIENDA.partitaIva && ` · P.IVA ${AZIENDA.partitaIva}`}</span>
+      <span><a href="/privacy/">Privacy</a> · <a href="/cookie/">Cookie</a></span>
+    </div>
+  </div>
+</footer>

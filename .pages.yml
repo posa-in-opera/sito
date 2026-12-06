@@ -1,0 +1,114 @@
+# Pannello Pages CMS (https://pagescms.org): accedi con GitHub e scegli questo repository.
+# Ogni salvataggio crea una modifica nel repository e Netlify ripubblica il sito.
+
+media:
+  - name: lavori
+    label: Foto dei lavori
+    input: src/assets/lavori
+    output: ../../assets/lavori
+    rename: safe
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: lavori
+    label: Lavori
+    type: collection
+    path: src/content/lavori
+    filename: '{year}-{month}-{primary}.md'
+    view:
+      fields: [titolo, tipologia, provincia, data]
+      primary: titolo
+      sort: [data]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+        description: 'Breve e concreto, es. "Chiocciola in acciaio in una mansarda"'
+      - name: tipologia
+        label: Tipo di scala
+        type: select
+        required: true
+        options:
+          values: [Scala a rampe, Scala a giorno, Scala a chiocciola, Scala a sbalzo, Scala in kit, Ringhiera o parapetto, Altro]
+      - name: provincia
+        label: Provincia
+        type: string
+        required: true
+        description: 'Solo la provincia, es. "Monza e Brianza". Mai l''indirizzo del cliente.'
+      - name: descrizione
+        label: Una riga di racconto
+        type: string
+        required: true
+        description: 'Massimo 220 caratteri, es. "Montata in mezza giornata al terzo piano senza ascensore."'
+      - name: data
+        label: Data del montaggio
+        type: date
+        required: true
+      - name: foto
+        label: Foto principale (scala finita)
+        type: image
+        media: lavori
+        required: true
+      - name: testoAlternativo
+        label: Descrizione della foto per non vedenti e Google (facoltativa)
+        type: string
+      - name: fotoPrima
+        label: Foto prima del montaggio (facoltativa)
+        type: image
+        media: lavori
+      - name: altreFoto
+        label: Altre foto (facoltative)
+        type: image
+        media: lavori
+        list: true
+      - name: inEvidenza
+        label: In evidenza in home
+        type: boolean
+        default: false
+      - name: body
+        label: Racconto del lavoro (facoltativo)
+        type: rich-text
+
+  - name: azienda
+    label: Dati azienda
+    type: file
+    path: src/data/azienda.json
+    format: json
+    fields:
+      - { name: ragioneSociale, label: Ragione sociale, type: string, required: true }
+      - { name: nome, label: Nome breve, type: string, required: true }
+      - { name: via, label: Via e numero, type: string, required: true }
+      - { name: cap, label: CAP, type: string, required: true }
+      - { name: citta, label: Città, type: string, required: true }
+      - { name: provincia, label: Sigla provincia, type: string, required: true }
+      - { name: email, label: Email per le richieste, type: string, required: true }
+      - { name: telefono, label: 'Telefono pubblico (es. +39 02 1234567)', type: string }
+      - { name: whatsapp, label: 'Numero WhatsApp Business con prefisso (es. +39 333 1234567)', type: string }
+      - { name: partitaIva, label: Partita IVA, type: string }
+      - { name: anniEsperienza, label: Anni di esperienza, type: number }
+      - { name: squadre, label: Numero di squadre, type: number }
+      - { name: garanziaMesi, label: Mesi di garanzia sul montaggio, type: number }
+
+  - name: faq
+    label: Domande frequenti
+    type: file
+    path: src/data/faq.json
+    format: json
+    fields:
+      - name: domande
+        label: Domande
+        type: object
+        list: true
+        fields:
+          - { name: domanda, label: Domanda, type: string, required: true }
+          - { name: risposta, label: Risposta, type: text, required: true }
+          - name: pagine
+            label: Dove mostrarla (oltre alla pagina Domande frequenti)
+            type: select
+            options:
+              multiple: true
+              values: [home, privati, rivenditori]

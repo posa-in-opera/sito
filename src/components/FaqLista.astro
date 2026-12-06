@@ -1,0 +1,13 @@
+---
+import type { Faq } from '../lib/sito';
+interface Props { voci: Faq[]; apriPrima?: boolean }
+const { voci, apriPrima = false } = Astro.props;
+---
+<div class="faq">
+  {voci.map((f, i) => (
+    <details open={apriPrima && i === 0}>
+      <summary>{f.domanda}</summary>
+      <p class="faq__risposta">{f.risposta}</p>
+    </details>
+  ))}
+</div>

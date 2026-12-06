@@ -1,0 +1,8 @@
+---
+import IconaChat from './IconaChat.astro';
+import { whatsappUrl, haWhatsapp } from '../lib/sito';
+---
+<div class="barra-mobile">
+  <a href="/richiedi-un-montaggio/" class="btn btn--accent">Richiedi</a>
+  <a href={whatsappUrl()} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat dimensione={18} /> WhatsApp</a>
+</div>

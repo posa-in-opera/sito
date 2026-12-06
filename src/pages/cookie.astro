@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { AZIENDA } from '../lib/sito';
+---
+<Base
+  titolo="Cookie | Posa in Opera"
+  descrizione="Il sito di Posa in Opera non usa cookie di profilazione né strumenti di analisi."
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Cookie', url: '/cookie/' }]}
+>
+  <section class="wrap section prose">
+    <h1 class="h1 h1--page">Cookie</h1>
+    <p>Questo sito non usa cookie di profilazione, cookie pubblicitari né strumenti di analisi delle visite. Per questo non ti mostriamo un banner per il consenso.</p>
+    <p>I caratteri tipografici sono ospitati sul nostro sito: la navigazione non invia dati a servizi di terze parti come Google Fonts.</p>
+    <p>Il servizio di hosting può usare cookie o tecnologie strettamente tecniche, necessarie al funzionamento e alla sicurezza del sito, che non richiedono consenso.</p>
+    <p>I pulsanti "Scrivici su WhatsApp" aprono il servizio di WhatsApp, che ha una propria informativa e proprie regole sui cookie.</p>
+    <p>Se in futuro aggiungeremo strumenti di analisi, aggiorneremo questa pagina e, dove serve, ti chiederemo il consenso. Per domande: <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>.</p>
+  </section>
+</Base>

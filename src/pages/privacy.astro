@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { AZIENDA, INDIRIZZO_RIGA } from '../lib/sito';
+---
+<Base
+  titolo="Informativa privacy | Posa in Opera"
+  descrizione="Come Posa in Opera Srl tratta i dati personali inviati con la richiesta di montaggio e tramite i contatti del sito."
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Privacy', url: '/privacy/' }]}
+>
+  <section class="wrap section prose">
+    <h1 class="h1 h1--page">Informativa privacy</h1>
+    <p>Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 ("GDPR"). Ultimo aggiornamento: dicembre 2026.</p>
+
+    <h2>Titolare del trattamento</h2>
+    <p>{AZIENDA.ragioneSociale}, {INDIRIZZO_RIGA}{AZIENDA.partitaIva && `, P.IVA ${AZIENDA.partitaIva}`}. Contatto: <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>.</p>
+
+    <h2>Quali dati trattiamo</h2>
+    <ul>
+      <li><strong>Dati della richiesta di montaggio:</strong> nome, telefono, email, eventuale ragione sociale, indirizzo del cantiere e informazioni su accesso e logistica, tipo di scala, foto e planimetrie che decidi di caricare, note.</li>
+      <li><strong>Dati dei messaggi:</strong> quello che ci scrivi via email o WhatsApp.</li>
+      <li><strong>Dati tecnici di navigazione:</strong> il servizio di hosting registra, per sicurezza e funzionamento, dati come indirizzo IP e pagine richieste. Il sito non usa strumenti di analisi né di profilazione.</li>
+    </ul>
+    <p>Ti chiediamo di non inserire nelle foto persone o dati non necessari.</p>
+
+    <h2>Perché li trattiamo e su quale base</h2>
+    <ul>
+      <li>Rispondere alla tua richiesta, preparare il preventivo e organizzare il montaggio: misure precontrattuali e contrattuali richieste da te (art. 6.1.b GDPR).</li>
+      <li>Rispettare obblighi di legge, per esempio fiscali, se diventi nostro cliente (art. 6.1.c).</li>
+      <li>Garantire la sicurezza del sito e prevenire abusi, come lo spam nei moduli: legittimo interesse (art. 6.1.f).</li>
+    </ul>
+
+    <h2>Per quanto tempo</h2>
+    <p>Conserviamo i dati della richiesta per il tempo necessario a gestirla. Se non segue un incarico, li cancelliamo entro 24 mesi. Se diventi nostro cliente, conserviamo i documenti per il tempo previsto dalla legge.</p>
+
+    <h2>A chi li comunichiamo</h2>
+    <p>Ai nostri collaboratori incaricati e ai fornitori che ci aiutano a erogare il servizio, nominati responsabili del trattamento: il servizio di hosting del sito e di ricezione dei moduli (Netlify, Inc.) e il servizio di posta elettronica. Se ci contatti su WhatsApp, il trattamento avviene anche secondo le condizioni di WhatsApp.</p>
+    <p>Alcuni di questi fornitori possono trattare dati fuori dall'Unione europea, con le garanzie previste dagli articoli 44 e seguenti del GDPR, come le clausole contrattuali standard della Commissione europea o il Data Privacy Framework UE-USA.</p>
+    <p>Non vendiamo i tuoi dati e non li usiamo per pubblicità.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere in qualsiasi momento accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporti al trattamento basato sul legittimo interesse, scrivendo a <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+
+    <h2>Obbligo di fornire i dati</h2>
+    <p>I dati contrassegnati come obbligatori nella richiesta servono a ricontattarti e a preparare il preventivo: senza di essi non possiamo rispondere. Foto, planimetrie e note sono facoltative.</p>
+  </section>
+</Base>

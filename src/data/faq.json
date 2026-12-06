@@ -1,0 +1,104 @@
+{
+  "domande": [
+    {
+      "domanda": "Montate scale comprate in negozio, online o in kit?",
+      "risposta": "Sì. Montiamo scale di qualsiasi produttore: comprate nella grande distribuzione e nei negozi di bricolage, online, in kit da montare o realizzate su misura da uno scalificio.",
+      "pagine": [
+        "home",
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Quanto dura il montaggio di una scala?",
+      "risposta": "Per una scala normale basta di solito una giornata di lavoro. Le scale particolari possono richiedere due o più giorni: in quel caso lo indichiamo nel preventivo.",
+      "pagine": [
+        "home",
+        "privati"
+      ]
+    },
+    {
+      "domanda": "In quali zone lavorate?",
+      "risposta": "Lavoriamo ogni giorno entro circa due ore da Milano: Milano, la sua provincia e la Lombardia. Oltre questa distanza ci spostiamo in tutta Italia per cantieri complessi, appalti o forniture di più scale.",
+      "pagine": [
+        "home",
+        "privati",
+        "rivenditori"
+      ]
+    },
+    {
+      "domanda": "Quanto costa montare una scala?",
+      "risposta": "Il prezzo dipende dal tipo e dalle dimensioni della scala, dal piano, dalla distanza da Milano e dai servizi richiesti, come smontaggio o smaltimento. Mandaci foto, planimetria e indirizzo con la richiesta online e ti inviamo il preventivo.",
+      "pagine": [
+        "home",
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Cosa serve per ricevere un preventivo?",
+      "risposta": "La planimetria della scala con piano inferiore e superiore, le foto del vano scala da sopra e da sotto, l'indirizzo, il piano di posa, la presenza di un ascensore per almeno 4 persone, eventuali zone a traffico limitato, la disponibilità di parcheggio interno e l'eventuale giorno di mercato.",
+      "pagine": [
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Fate anche il rilievo delle misure?",
+      "risposta": "Sì, su richiesta veniamo a fare il rilievo delle misure. Il costo dipende dalla distanza del cantiere dalla nostra sede di Milano.",
+      "pagine": [
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Smontate e smaltite la vecchia scala?",
+      "risposta": "Sì, su richiesta smontiamo la vecchia scala e ci occupiamo dello smaltimento presso le discariche autorizzate.",
+      "pagine": [
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Le opere murarie sono incluse?",
+      "risposta": "No. L'assistenza muraria resta sempre a carico del cliente. Lo diciamo subito per evitare sorprese il giorno del montaggio.",
+      "pagine": [
+        "home",
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Che garanzia date sul montaggio?",
+      "risposta": "Il montaggio è garantito 12 mesi. A fine lavoro fotografiamo la scala montata: in caso di problemi, le foto permettono di capire se dipendono dal montaggio, che è coperto da noi, o dal prodotto, che è coperto da chi l'ha venduto.",
+      "pagine": [
+        "privati",
+        "rivenditori"
+      ]
+    },
+    {
+      "domanda": "Siete assicurati?",
+      "risposta": "Sì, abbiamo un'assicurazione di responsabilità civile.",
+      "pagine": [
+        "privati",
+        "rivenditori"
+      ]
+    },
+    {
+      "domanda": "Montate anche ringhiere e parapetti?",
+      "risposta": "Sì, montiamo ringhiere e parapetti in vetro e in metallo, insieme alla scala o separatamente.",
+      "pagine": [
+        "privati"
+      ]
+    },
+    {
+      "domanda": "Lavorate per rivenditori e scalifici?",
+      "risposta": "Sì. Montiamo per rivenditori e scalifici, riceviamo la merce spedita dal produttore, la teniamo a magazzino e la consegniamo in cantiere. Abbiamo ogni documento necessario per l'ingresso in cantiere e gestiamo autogru, carrelli elevatori e occupazione del suolo pubblico.",
+      "pagine": [
+        "home",
+        "rivenditori"
+      ]
+    },
+    {
+      "domanda": "Come vi contatto?",
+      "risposta": "Il modo più veloce è la richiesta online: in due minuti ci mandi foto, planimetria e indirizzo. Puoi anche scriverci su WhatsApp o all'indirizzo montaggi@posainopera.eu.",
+      "pagine": [
+        "rivenditori"
+      ]
+    }
+  ]
+}

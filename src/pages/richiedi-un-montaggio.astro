@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import IconaChat from '../components/IconaChat.astro';
+import { AZIENDA, whatsappUrl, haWhatsapp } from '../lib/sito';
+
+const tipologie = ['A rampe', 'A giorno', 'A chiocciola', 'A sbalzo', 'In kit', 'Solo ringhiera o parapetto', 'Altro / non so'];
+const piani = ['Piano terra', 'Primo piano', 'Secondo piano', 'Terzo piano', 'Quarto piano o superiore', 'Villa o casa indipendente'];
+---
+<Base
+  barraMobile={false}
+  titolo="Richiedi un montaggio di scale | Posa in Opera"
+  descrizione="Rispondi a poche domande, carica foto e planimetria dal telefono e ricevi il preventivo per il montaggio della tua scala. Milano, Lombardia e tutta Italia."
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Richiedi un montaggio', url: '/richiedi-un-montaggio/' }]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Richiesta di montaggio</p>
+    <h1 class="h1 h1--page">Raccontaci la tua scala</h1>
+    <p class="lead">Cinque passi, circa due minuti. Più informazioni ci dai, più preciso sarà il preventivo.</p>
+  </header>
+
+  <div class="wrap richiesta section pt-0">
+    <form
+      class="modulo"
+      id="modulo-richiesta"
+      name="richiesta-montaggio"
+      method="POST"
+      action="/grazie/"
+      enctype="multipart/form-data"
+      data-netlify="true"
+      netlify-honeypot="sito-web"
+      aria-describedby="nota-obbligatori"
+    >
+      <input type="hidden" name="form-name" value="richiesta-montaggio" />
+      <p class="trappola" aria-hidden="true">
+        <label>Lascia vuoto questo campo <input type="text" name="sito-web" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="avanzamento" aria-hidden="true">
+        <div class="avanzamento__testo"><span data-etichetta-passo>Chi sei</span><span>Passo <span data-numero-passo>1</span> di 5</span></div>
+        <div class="avanzamento__barra"><div class="avanzamento__riempimento" data-passo="1"></div></div>
+      </div>
+
+      <p class="small" id="nota-obbligatori">I campi senza la scritta "facoltativo" sono obbligatori.</p>
+      <div class="messaggio-modulo messaggio-modulo--errore" role="alert" tabindex="-1" data-errore-generale hidden></div>
+
+      <!-- Passo 1 -->
+      <fieldset class="passo-modulo is-attivo" data-passo="1" data-titolo="Chi sei">
+        <legend tabindex="-1">1. Chi sei?</legend>
+        <div class="campo">
+          <div class="scelte scelte--2" role="radiogroup" aria-label="Tipo di cliente">
+            <label class="scelta"><input type="radio" name="tipo_cliente" value="Privato" required /><span>Un privato<small>Ho comprato o sto comprando una scala</small></span></label>
+            <label class="scelta"><input type="radio" name="tipo_cliente" value="Rivenditore o scalificio" /><span>Un rivenditore o scalificio<small>Cerco una squadra per i miei clienti o i miei cantieri</small></span></label>
+          </div>
+        </div>
+        <div class="campo condizionale" data-mostra-se="tipo_cliente=Rivenditore o scalificio">
+          <label for="azienda">Nome dell'azienda <span class="facoltativo">(solo per rivenditori, facoltativo)</span></label>
+          <input type="text" id="azienda" name="azienda" autocomplete="organization" maxlength="120" />
+        </div>
+      </fieldset>
+
+      <!-- Passo 2 -->
+      <fieldset class="passo-modulo" data-passo="2" data-titolo="La scala">
+        <legend tabindex="-1">2. La scala</legend>
+        <div class="campo">
+          <p class="campo__titolo" id="tipologia-titolo">Che tipo di scala è?</p>
+          <div class="scelte scelte--chip" role="radiogroup" aria-labelledby="tipologia-titolo">
+            {tipologie.map((t, i) => <label class="scelta"><input type="radio" name="tipologia" value={t} required={i === 0} /><span>{t}</span></label>)}
+          </div>
+        </div>
+        <div class="campo">
+          <p class="campo__titolo" id="stato-titolo">Hai già la scala?</p>
+          <div class="scelte" role="radiogroup" aria-labelledby="stato-titolo">
+            <label class="scelta"><input type="radio" name="stato_scala" value="Sì, già acquistata" required /><span>Sì, l'ho già acquistata</span></label>
+            <label class="scelta"><input type="radio" name="stato_scala" value="La sto acquistando" /><span>La sto acquistando</span></label>
+            <label class="scelta"><input type="radio" name="stato_scala" value="Non ancora" /><span>Non ancora</span></label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="dove_acquistata">Dove l'hai acquistata, marca o modello <span class="facoltativo">(facoltativo)</span></label>
+          <input type="text" id="dove_acquistata" name="dove_acquistata" maxlength="160" />
+        </div>
+        <div class="campo">
+          <p class="campo__titolo" id="servizi-titolo">Ti serve anche… <span class="facoltativo">(facoltativo)</span></p>
+          <div class="scelte scelte--chip" aria-labelledby="servizi-titolo">
+            <label class="scelta"><input type="checkbox" name="servizi" value="Rilievo misure" /><span>Rilievo misure</span></label>
+            <label class="scelta"><input type="checkbox" name="servizi" value="Smontaggio vecchia scala" /><span>Smontaggio vecchia scala</span></label>
+            <label class="scelta"><input type="checkbox" name="servizi" value="Smaltimento" /><span>Smaltimento</span></label>
+            <label class="scelta"><input type="checkbox" name="servizi" value="Ringhiera o parapetto" /><span>Ringhiera o parapetto</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Passo 3 -->
+      <fieldset class="passo-modulo" data-passo="3" data-titolo="Foto e planimetria">
+        <legend tabindex="-1">3. Foto e planimetria</legend>
+        <p class="passo-modulo__nota">Facoltative ma preziose. Le foto vengono ridotte automaticamente prima dell'invio. Se non le hai ora, potrai mandarcele dopo.</p>
+        <div class="campo">
+          <label for="planimetria">Planimetria della scala, piano inferiore e superiore <span class="facoltativo">(facoltativo)</span></label>
+          <div class="caricamento">
+            <input type="file" id="planimetria" name="planimetria" accept="image/*,application/pdf" data-file />
+            <p class="anteprima" data-anteprima hidden></p>
+          </div>
+          <p class="campo__aiuto">Foto o PDF, massimo 4 MB.</p>
+        </div>
+        <div class="campo">
+          <label for="foto_sopra">Foto del vano scala da sopra <span class="facoltativo">(facoltativo)</span></label>
+          <div class="caricamento">
+            <input type="file" id="foto_sopra" name="foto_sopra" accept="image/*" data-file />
+            <p class="anteprima" data-anteprima hidden></p>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="foto_sotto">Foto del vano scala da sotto <span class="facoltativo">(facoltativo)</span></label>
+          <div class="caricamento">
+            <input type="file" id="foto_sotto" name="foto_sotto" accept="image/*" data-file />
+            <p class="anteprima" data-anteprima hidden></p>
+          </div>
+          <p class="campo__aiuto">Scatta da una buona distanza, in modo che si veda tutto il vano.</p>
+        </div>
+        <div class="campo">
+          <label for="foto_extra">Un'altra foto utile <span class="facoltativo">(facoltativo)</span></label>
+          <div class="caricamento">
+            <input type="file" id="foto_extra" name="foto_extra" accept="image/*" data-file />
+            <p class="anteprima" data-anteprima hidden></p>
+          </div>
+          <p class="campo__aiuto">Per esempio la scala imballata, l'accesso al cantiere o la parete di fissaggio.</p>
+        </div>
+      </fieldset>
+
+      <!-- Passo 4 -->
+      <fieldset class="passo-modulo" data-passo="4" data-titolo="Il cantiere">
+        <legend tabindex="-1">4. Il cantiere</legend>
+        <div class="campo">
+          <label for="indirizzo">Via e numero civico <span class="facoltativo">(facoltativo)</span></label>
+          <input type="text" id="indirizzo" name="indirizzo" autocomplete="street-address" maxlength="160" />
+        </div>
+        <div class="riga-campi riga-campi--3">
+          <div class="campo">
+            <label for="comune">Comune</label>
+            <input type="text" id="comune" name="comune" autocomplete="address-level2" required maxlength="80" />
+          </div>
+          <div class="campo">
+            <label for="cap">CAP</label>
+            <input type="text" id="cap" name="cap" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" required maxlength="5" />
+          </div>
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <input type="text" id="provincia" name="provincia" autocomplete="address-level1" required maxlength="40" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="piano">Piano di posa</label>
+          <select id="piano" name="piano" required>
+            <option value="">Scegli…</option>
+            {piani.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </div>
+        <div class="campo">
+          <p class="campo__titolo" id="ascensore-titolo">C'è un ascensore?</p>
+          <div class="scelte" role="radiogroup" aria-labelledby="ascensore-titolo">
+            <label class="scelta"><input type="radio" name="ascensore" value="Sì, per almeno 4 persone" required /><span>Sì, per almeno 4 persone</span></label>
+            <label class="scelta"><input type="radio" name="ascensore" value="Sì, più piccolo" /><span>Sì, più piccolo</span></label>
+            <label class="scelta"><input type="radio" name="ascensore" value="No" /><span>No</span></label>
+          </div>
+        </div>
+        <div class="riga-campi">
+          <div class="campo">
+            <p class="campo__titolo" id="ztl-titolo">Zona a traffico limitato? <span class="facoltativo">(facoltativo)</span></p>
+            <div class="scelte scelte--chip" role="radiogroup" aria-labelledby="ztl-titolo">
+              <label class="scelta"><input type="radio" name="ztl" value="Sì" /><span>Sì</span></label>
+              <label class="scelta"><input type="radio" name="ztl" value="No" /><span>No</span></label>
+              <label class="scelta"><input type="radio" name="ztl" value="Non so" /><span>Non so</span></label>
+            </div>
+          </div>
+          <div class="campo">
+            <p class="campo__titolo" id="parcheggio-titolo">Parcheggio interno? <span class="facoltativo">(facoltativo)</span></p>
+            <div class="scelte scelte--chip" role="radiogroup" aria-labelledby="parcheggio-titolo">
+              <label class="scelta"><input type="radio" name="parcheggio" value="Sì" /><span>Sì</span></label>
+              <label class="scelta"><input type="radio" name="parcheggio" value="No" /><span>No</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="mercato">Giorno di mercato in zona <span class="facoltativo">(facoltativo)</span></label>
+          <input type="text" id="mercato" name="mercato" maxlength="60" placeholder="Es. martedì mattina" />
+        </div>
+        <div class="campo">
+          <label for="note">Altro da sapere <span class="facoltativo">(facoltativo)</span></label>
+          <textarea id="note" name="note" maxlength="2000"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Passo 5 -->
+      <fieldset class="passo-modulo" data-passo="5" data-titolo="I tuoi contatti">
+        <legend tabindex="-1">5. I tuoi contatti</legend>
+        <div class="campo">
+          <label for="nome">Nome e cognome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required maxlength="100" />
+        </div>
+        <div class="riga-campi">
+          <div class="campo">
+            <label for="telefono">Telefono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required minlength="6" maxlength="20" pattern="[0-9+ ]{6,20}" />
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" />
+          </div>
+        </div>
+        <div class="campo">
+          <p class="campo__titolo" id="contatto-titolo">Come preferisci essere ricontattato? <span class="facoltativo">(facoltativo)</span></p>
+          <div class="scelte scelte--chip" role="radiogroup" aria-labelledby="contatto-titolo">
+            <label class="scelta"><input type="radio" name="contatto_preferito" value="Telefono" /><span>Telefono</span></label>
+            <label class="scelta"><input type="radio" name="contatto_preferito" value="WhatsApp" /><span>WhatsApp</span></label>
+            <label class="scelta"><input type="radio" name="contatto_preferito" value="Email" /><span>Email</span></label>
+          </div>
+        </div>
+        <label class="consenso">
+          <input type="checkbox" name="privacy" value="Accettata" required />
+          <span>Ho letto l'<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span>
+        </label>
+      </fieldset>
+
+      <div class="comandi">
+        <button type="button" class="btn btn--outline" data-indietro hidden>← Indietro</button>
+        <button type="button" class="btn btn--dark" data-avanti hidden>Avanti →</button>
+        <button type="submit" class="btn btn--accent" data-invia>Invia la richiesta</button>
+      </div>
+    </form>
+
+    <aside class="stack" aria-label="Altri modi per contattarci">
+      <div class="riquadro">
+        <h2 class="h3">Preferisci scriverci?</h2>
+        <p class="text">Mandaci foto e domande su WhatsApp o per email: ti rispondiamo noi.</p>
+        <a href={whatsappUrl()} class="btn btn--wa btn--block" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+        <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>
+      </div>
+      <div class="riquadro riquadro--nota">
+        <h2 class="h3">Da sapere</h2>
+        <ul class="lista-check">
+          <li>Montiamo scale di qualsiasi produttore.</li>
+          <li>Di solito il montaggio dura una giornata.</li>
+          <li>L'assistenza muraria è a carico del cliente.</li>
+          <li>Garanzia di {AZIENDA.garanziaMesi} mesi sul montaggio.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <script>
+    import { avviaRichiesta } from '../scripts/richiesta';
+    avviaRichiesta();
+  </script>
+</Base>
+

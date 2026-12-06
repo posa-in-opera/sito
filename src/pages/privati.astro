@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqLista from '../components/FaqLista.astro';
+import BandaContatti from '../components/BandaContatti.astro';
+import IconaChat from '../components/IconaChat.astro';
+import { AZIENDA, faqPer, schemaFaq, schemaServizio, whatsappUrl, haWhatsapp } from '../lib/sito';
+
+const faq = faqPer('privati');
+const titolo = 'Montaggio scale per privati, anche in kit | Posa in Opera';
+const descrizione = 'Hai comprato una scala in negozio, online o in kit? La montiamo noi, di solito in una giornata. Rilievo, smontaggio e smaltimento su richiesta. Milano e Lombardia.';
+---
+<Base
+  titolo={titolo}
+  descrizione={descrizione}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Privati', url: '/privati/' }]}
+  schema={[schemaServizio('Montaggio scale per privati', descrizione, '/privati/', 'Privati'), schemaFaq(faq)]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Per privati</p>
+    <h1 class="h1 h1--page">Hai comprato una scala? La montiamo noi.</h1>
+    <p class="lead">Nella grande distribuzione, in un negozio di bricolage, online, in kit o da uno scalificio: montiamo scale di qualsiasi produttore. Ci mandi foto e misure, ti diamo prezzo e data, arriviamo con la squadra giusta.</p>
+    <div class="btn-row">
+      <a href="/richiedi-un-montaggio/" class="btn btn--accent">Richiedi un montaggio →</a>
+      <a href={whatsappUrl()} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="section section--white" aria-labelledby="cosa-facciamo">
+    <div class="wrap griglia-3">
+      <div class="stack">
+        <h2 class="h3" id="cosa-facciamo">Cosa facciamo</h2>
+        <ul class="lista-check">
+          <li>Montaggio di scale a rampe, a giorno, a chiocciola, a sbalzo e in kit</li>
+          <li>Ringhiere e parapetti in vetro e in metallo</li>
+          <li>Rilievo delle misure, su richiesta</li>
+          <li>Smontaggio della vecchia scala e smaltimento in discarica autorizzata, su richiesta</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h2 class="h3">Cosa ci serve per il preventivo</h2>
+        <ul class="lista-check">
+          <li>Planimetria della scala, piano inferiore e superiore</li>
+          <li>Foto del vano scala da sopra e da sotto, a buona distanza</li>
+          <li>Indirizzo e piano di posa</li>
+          <li>Ascensore per almeno 4 persone, ZTL, parcheggio interno, giorno di mercato</li>
+        </ul>
+      </div>
+      <div class="riquadro riquadro--nota">
+        <h2 class="h3">Cosa non è incluso</h2>
+        <p class="text">L'assistenza muraria resta sempre a carico del cliente. Lo diciamo subito, così il giorno del montaggio non ci sono sorprese.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="tempi">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">Tempi e garanzia</p>
+        <h2 class="h2" id="tempi">Una giornata, nella maggior parte dei casi</h2>
+      </div>
+      <div class="prose">
+        <p>Una scala normale si monta di solito in una giornata di lavoro. Le scale particolari possono richiedere due o più giorni: lo valutiamo dalle foto e lo scriviamo nel preventivo.</p>
+        <p>Per una scala piccola, come una chiocciola, riusciamo spesso a organizzare il montaggio in pochi giorni. Lavori più grandi vanno programmati insieme.</p>
+        <p>Il montaggio è garantito <strong>{AZIENDA.garanziaMesi} mesi</strong> e siamo assicurati per la responsabilità civile. <a href="/garanzia/">Come funziona la garanzia</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <BandaContatti />
+
+  <section class="section wrap" aria-labelledby="faq-privati">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 class="h2" id="faq-privati">Le domande dei privati</h2>
+      </div>
+      <FaqLista voci={faq} />
+    </div>
+  </section>
+</Base>

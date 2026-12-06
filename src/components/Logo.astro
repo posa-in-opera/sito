@@ -1,0 +1,11 @@
+---
+// Marchio "Gradino": quattro gradini con alzata e pedata uguali.
+interface Props { dimensione?: number; scuro?: boolean }
+const { dimensione = 36, scuro = false } = Astro.props;
+const fondo = scuro ? '#C2410C' : '#16181A';
+const linea = scuro ? '#FFFFFF' : '#C2410C';
+---
+<svg width={dimensione} height={dimensione} viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+  <rect width="72" height="72" fill={fondo}></rect>
+  <path d="M14 58h11V47h11V36h11V25h11V14" fill="none" stroke={linea} stroke-width="6" stroke-linecap="square"></path>
+</svg>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BandaContatti from '../../components/BandaContatti.astro';
+import { getLavori, SITO, ID_AZIENDA, type Lavoro } from '../../lib/sito';
+
+export async function getStaticPaths() {
+  const lavori = await getLavori();
+  return lavori.map((lavoro) => ({ params: { id: lavoro.id }, props: { lavoro } }));
+}
+
+interface Props { lavoro: Lavoro }
+const { lavoro } = Astro.props;
+const d = lavoro.data;
+const { Content } = await render(lavoro);
+const alt = d.testoAlternativo || `${d.tipologia} montata a ${d.provincia}: ${d.titolo}`;
+const dataIt = d.data.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+
+const schema = {
+  '@type': 'CreativeWork',
+  name: d.titolo,
+  description: d.descrizione,
+  dateCreated: d.data.toISOString().slice(0, 10),
+  locationCreated: { '@type': 'Place', name: d.provincia },
+  creator: { '@id': ID_AZIENDA },
+  url: `${SITO}/lavori/${lavoro.id}/`,
+};
+---
+<Base
+  titolo={`${d.titolo} · ${d.tipologia}, ${d.provincia} | Posa in Opera`}
+  descrizione={`${d.descrizione} Montaggio di Posa in Opera, ${d.provincia}.`}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Lavori', url: '/lavori/' }, { nome: d.titolo, url: `/lavori/${lavoro.id}/` }]}
+  schema={[schema]}
+  tipoOg="article"
+>
+  <article class="wrap section lavoro-dettaglio stack">
+    <p class="eyebrow">{d.tipologia} · {d.provincia} · {dataIt}</p>
+    <h1 class="h1 h1--page">{d.titolo}</h1>
+    <p class="lead">{d.descrizione}</p>
+
+    {d.fotoPrima ? (
+      <div class="prima-dopo">
+        <figure><Image src={d.fotoPrima} alt={`Prima del montaggio: ${d.titolo}`} widths={[480, 800]} sizes="50vw" format="webp" /><figcaption>Prima</figcaption></figure>
+        <figure><Image src={d.foto} alt={alt} widths={[480, 800]} sizes="50vw" format="webp" loading="eager" /><figcaption>Dopo</figcaption></figure>
+      </div>
+    ) : (
+      <Image src={d.foto} alt={alt} widths={[640, 1000, 1400]} sizes="(min-width: 1200px) 1150px, 100vw" format="webp" loading="eager" />
+    )}
+
+    <div class="prose"><Content /></div>
+
+    {d.altreFoto && d.altreFoto.length > 0 && (
+      <div class="galleria">
+        {d.altreFoto.map((f, i) => <Image src={f} alt={`${d.titolo}, dettaglio ${i + 1}`} widths={[480, 800]} sizes="(min-width: 900px) 33vw, 100vw" format="webp" />)}
+      </div>
+    )}
+  </article>
+  <BandaContatti />
+</Base>

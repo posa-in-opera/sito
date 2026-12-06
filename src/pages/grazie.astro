@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import IconaChat from '../components/IconaChat.astro';
+import { AZIENDA, whatsappUrl, haWhatsapp } from '../lib/sito';
+---
+<Base titolo="Richiesta ricevuta | Posa in Opera" descrizione="Abbiamo ricevuto la tua richiesta di montaggio." noindex>
+  <section class="wrap section stack">
+    <p class="eyebrow eyebrow--lg">Richiesta ricevuta</p>
+    <h1 class="h1 h1--page">Grazie, ci pensiamo noi.</h1>
+    <p class="lead">Abbiamo ricevuto la tua richiesta. La guardiamo con attenzione e ti ricontattiamo con il preventivo o con le domande che ci servono.</p>
+    <p class="text">Se hai altre foto o vuoi aggiungere qualcosa, scrivici a <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>{haWhatsapp && ' o su WhatsApp'}.</p>
+    <div class="btn-row">
+      {haWhatsapp && <a href={whatsappUrl('Ciao, ho appena inviato una richiesta di montaggio dal sito e vorrei aggiungere delle foto.')} class="btn btn--wa" rel="noopener"><IconaChat /> Aggiungi foto su WhatsApp</a>}
+      <a href="/" class="btn btn--outline">Torna alla home</a>
+    </div>
+  </section>
+</Base>

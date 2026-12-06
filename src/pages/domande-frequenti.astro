@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqLista from '../components/FaqLista.astro';
+import BandaContatti from '../components/BandaContatti.astro';
+import { FAQ, schemaFaq } from '../lib/sito';
+---
+<Base
+  titolo="Domande frequenti sul montaggio scale | Posa in Opera"
+  descrizione="Tempi, costi, zone servite, garanzia, opere murarie, smontaggio della vecchia scala: le risposte alle domande più frequenti sul montaggio di scale a Milano e in Lombardia."
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Domande frequenti', url: '/domande-frequenti/' }]}
+  schema={[schemaFaq(FAQ)]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Domande frequenti</p>
+    <h1 class="h1 h1--page">Tutto quello che ci chiedono prima di un montaggio</h1>
+  </header>
+  <section class="wrap section" aria-label="Domande e risposte">
+    <FaqLista voci={FAQ} apriPrima />
+  </section>
+  <BandaContatti />
+</Base>

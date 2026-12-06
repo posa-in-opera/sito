@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import CartaLavoro from '../../components/CartaLavoro.astro';
+import BandaContatti from '../../components/BandaContatti.astro';
+import { getLavori, SITO } from '../../lib/sito';
+
+const lavori = await getLavori();
+const schemaLista = {
+  '@type': 'ItemList',
+  name: 'Lavori di montaggio scale',
+  itemListElement: lavori.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITO}/lavori/${l.id}/`, name: l.data.titolo })),
+};
+---
+<Base
+  titolo="Lavori: scale montate a Milano e in Lombardia | Posa in Opera"
+  descrizione="Alcune delle scale che abbiamo montato: chiocciole, scale a sbalzo, a giorno, a rampe e in kit, con ringhiere in vetro e in metallo."
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Lavori', url: '/lavori/' }]}
+  schema={lavori.length ? [schemaLista] : []}
+  noindex={lavori.length === 0}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Lavori</p>
+    <h1 class="h1 h1--page">Scale montate dalle nostre squadre</h1>
+    <p class="lead">Una selezione dei lavori recenti, con tipo di scala e provincia.</p>
+  </header>
+  <section class="wrap section" aria-label="Galleria dei lavori">
+    {lavori.length > 0 ? (
+      <div class="griglia-lavori">
+        {lavori.map((l) => <CartaLavoro lavoro={l} />)}
+      </div>
+    ) : (
+      <p class="text">Stiamo preparando la galleria dei lavori. Nel frattempo puoi <a href="/richiedi-un-montaggio/">mandarci la tua richiesta</a>.</p>
+    )}
+  </section>
+  <BandaContatti />
+</Base>

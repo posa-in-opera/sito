@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { AZIENDA } from '../lib/sito';
+---
+<Base
+  titolo={`Garanzia di ${AZIENDA.garanziaMesi} mesi sul montaggio | Posa in Opera`}
+  descrizione={`Il montaggio delle nostre scale è garantito ${AZIENDA.garanziaMesi} mesi. Come funziona, cosa copre, cosa no e come richiedere un intervento.`}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Garanzia', url: '/garanzia/' }]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Garanzia</p>
+    <h1 class="h1 h1--page">{AZIENDA.garanziaMesi} mesi di garanzia sul montaggio</h1>
+    <p class="lead">Garantiamo il nostro lavoro. Per essere chiari con tutti, a fine montaggio documentiamo la scala con le foto: così, se qualcosa non va, si capisce subito di chi è la responsabilità.</p>
+  </header>
+
+  <section class="wrap section prose">
+    <h2>Cosa copre</h2>
+    <p>La garanzia copre per {AZIENDA.garanziaMesi} mesi dalla fine del montaggio i difetti dovuti al nostro lavoro: per esempio fissaggi, allineamenti e serraggi.</p>
+
+    <h2>Cosa non copre</h2>
+    <ul>
+      <li>I difetti del prodotto, come crepe, verniciature o componenti difettosi: sono coperti dalla garanzia del produttore o del rivenditore che ti ha venduto la scala.</li>
+      <li>I danni dovuti a uso improprio o a interventi di terzi dopo il montaggio.</li>
+      <li>Le opere murarie, che restano sempre a carico del cliente.</li>
+    </ul>
+
+    <h2>Come lavoriamo a fine montaggio</h2>
+    <ol>
+      <li>Il caposquadra fotografa la scala finita: vista intera, fissaggi a parete e a solaio, primo e ultimo gradino, ringhiera.</li>
+      <li>Ti chiediamo di firmare il verbale di fine montaggio, anche dal telefono.</li>
+    </ol>
+
+    <h2>Come richiedere un intervento</h2>
+    <p>Scrivici a <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a> indicando la data del montaggio e allegando le foto del problema. Confrontiamo le tue foto con quelle di fine lavoro e ti rispondiamo con la soluzione: se il difetto dipende dal montaggio interveniamo noi, se dipende dal prodotto ti aiutiamo a capire a chi rivolgerti.</p>
+  </section>
+</Base>

@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import BandaContatti from '../components/BandaContatti.astro';
+import { SITO } from '../lib/sito';
+
+const titolo = 'Scale che montiamo: chiocciola, sbalzo, kit | Posa in Opera';
+const descrizione = 'A rampe, a giorno, a chiocciola, a sbalzo, alzata aperta o chiusa, in kit, ringhiere in vetro e metallo: cosa comporta il montaggio di ogni tipo di scala.';
+
+const tipologie = [
+  {
+    id: 'a-rampe',
+    nome: 'Scale a rampe',
+    testo: [
+      'Una o più rampe rettilinee, spesso con un pianerottolo intermedio o con gradini a ventaglio nelle svolte. È la soluzione più diffusa nelle case su due livelli.',
+      'Il montaggio parte dal controllo delle quote tra piano inferiore e superiore e dell\'allineamento con il foro solaio, poi segue la sequenza indicata dal produttore per struttura, gradini e ringhiera.',
+    ],
+  },
+  {
+    id: 'a-giorno',
+    nome: 'Scale a giorno',
+    testo: [
+      'Scale senza pareti di chiusura sui lati, con la struttura in vista: un elemento d\'arredo oltre che un collegamento tra i piani.',
+      'Proprio perché tutto resta a vista, allineamenti, livelli e finiture dei fissaggi devono essere precisi. È il tipo di lavoro in cui l\'esperienza della squadra si vede.',
+    ],
+  },
+  {
+    id: 'a-chiocciola',
+    nome: 'Scale a chiocciola',
+    testo: [
+      'Gradini disposti attorno a un palo centrale: occupano poco spazio e sono ideali per soppalchi, mansarde e collegamenti secondari.',
+      'Per una piccola chiocciola riusciamo di solito a organizzare l\'intervento in pochi giorni dalla richiesta.',
+    ],
+  },
+  {
+    id: 'a-sbalzo',
+    nome: 'Scale a sbalzo',
+    testo: [
+      'I gradini sembrano uscire direttamente dalla parete, senza struttura visibile sotto. È la scala più leggera da vedere e una delle più tecniche da montare.',
+      'Il sistema di fissaggio dipende dal produttore e dal tipo di muratura: per questo, prima del preventivo, chiediamo foto della parete e informazioni sul cantiere.',
+    ],
+  },
+  {
+    id: 'alzata-aperta-o-chiusa',
+    nome: 'Alzata aperta o chiusa',
+    testo: [
+      'Con alzata aperta tra un gradino e l\'altro resta uno spazio libero, per una scala più leggera e luminosa. Con alzata chiusa ogni gradino ha la sua parte verticale, per un effetto più pieno.',
+      'Montiamo entrambe le versioni, su qualsiasi struttura.',
+    ],
+  },
+  {
+    id: 'in-kit',
+    nome: 'Scale in kit',
+    testo: [
+      'Le scale in kit si comprano nella grande distribuzione, nei negozi di bricolage o online, e arrivano a casa in scatole pronte da assemblare.',
+      'Se non hai tempo, attrezzi o voglia di montarla da solo, la montiamo noi. Ci servono le foto del vano e, se li hai, il modello e le istruzioni del kit.',
+    ],
+  },
+  {
+    id: 'ringhiere-in-vetro',
+    nome: 'Ringhiere in vetro',
+    testo: [
+      'Lastre di vetro fissate ai gradini, al solaio o a montanti, per una protezione che lascia passare la luce.',
+      'Il vetro richiede attenzione in ogni fase: movimentazione, posizionamento e serraggio dei fissaggi secondo le indicazioni del produttore.',
+    ],
+  },
+  {
+    id: 'ringhiere-e-parapetti-in-metallo',
+    nome: 'Ringhiere e parapetti in metallo',
+    testo: [
+      'Ringhiere sulla scala e parapetti sul foro solaio, in acciaio, ferro o altri metalli, insieme alla scala o separatamente.',
+      'Li montiamo anche quando la scala esiste già e va solo completata o messa in sicurezza.',
+    ],
+  },
+];
+
+const schemaLista = {
+  '@type': 'ItemList',
+  name: 'Tipologie di scale montate da Posa in Opera',
+  itemListElement: tipologie.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.nome, url: `${SITO}/scale-che-montiamo/#${t.id}` })),
+};
+---
+<Base
+  titolo={titolo}
+  descrizione={descrizione}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Scale che montiamo', url: '/scale-che-montiamo/' }]}
+  schema={[schemaLista]}
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Tipologie</p>
+    <h1 class="h1 h1--page">Le scale che montiamo</h1>
+    <p class="lead">Ogni tipo di scala, di qualsiasi produttore. Qui trovi cosa comporta il montaggio di ciascuna e cosa ci serve sapere per prepararlo bene.</p>
+  </header>
+
+  <section class="wrap section" aria-label="Elenco delle tipologie">
+    {tipologie.map((t) => (
+      <article class="tipologia" id={t.id}>
+        <h2 class="h3">{t.nome}</h2>
+        <div class="prose">
+          {t.testo.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+    ))}
+    <p class="text mt-32">Non trovi la tua scala? Montiamo anche soluzioni particolari: <a href="/richiedi-un-montaggio/">mandaci le foto</a> e ti diciamo come la affronteremmo.</p>
+  </section>
+
+  <BandaContatti />
+</Base>

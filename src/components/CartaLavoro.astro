@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { Lavoro } from '../lib/sito';
+interface Props { lavoro: Lavoro }
+const { lavoro } = Astro.props;
+const d = lavoro.data;
+const alt = d.testoAlternativo || `${d.tipologia} montata a ${d.provincia}: ${d.titolo}`;
+---
+<figure class="lavoro">
+  <a href={`/lavori/${lavoro.id}/`}>
+    <Image src={d.foto} alt={alt} widths={[400, 640, 900]} sizes="(min-width: 900px) 33vw, 100vw" format="webp" loading="lazy" />
+  </a>
+  <figcaption>
+    <p class="lavoro__tipo">{d.tipologia}</p>
+    <p class="lavoro__titolo"><a href={`/lavori/${lavoro.id}/`}>{d.titolo}</a></p>
+    <p class="lavoro__luogo">{d.provincia} · {d.descrizione}</p>
+  </figcaption>
+</figure>
