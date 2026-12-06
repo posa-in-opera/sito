@@ -77,16 +77,26 @@ export function avviaRichiesta(): void {
   form.noValidate = true;
 
   /* ---------- Campi condizionali ---------- */
-  const condizionali = Array.from(form.querySelectorAll<HTMLElement>('[data-mostra-se]'));
+  const condizionali = Array.from(form.querySelectorAll<HTMLElement>('[data-mostra-se], [data-nascondi-se]'));
   const aggiornaCondizionali = () => {
     for (const el of condizionali) {
-      const [nome, valore] = (el.dataset.mostraSe || '').split('=');
+      const mostra = el.dataset.mostraSe !== undefined;
+      const [nome, valore] = ((mostra ? el.dataset.mostraSe : el.dataset.nascondiSe) || '').split('=');
       const scelto = form.querySelector<HTMLInputElement>(`input[name="${nome}"]:checked`);
-      el.hidden = scelto?.value !== valore;
+      el.hidden = mostra ? scelto?.value !== valore : scelto?.value === valore;
     }
   };
   form.addEventListener('change', aggiornaCondizionali);
   aggiornaCondizionali();
+
+  // Dopo una scelta, se il pulsante per proseguire non si vede, lo porta in vista.
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.type !== 'radio') return;
+    const pulsante = corrente < passi.length ? btnAvanti : btnInvia;
+    const r = pulsante.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) pulsante.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
   /* ---------- Errori ---------- */
   const togliErrore = (campo: Element | null) => {
@@ -112,8 +122,15 @@ export function avviaRichiesta(): void {
     let primo: HTMLElement | null = null;
 
     for (const el of campi) {
-      if (el.closest('[hidden]') || el.type === 'hidden' || el.type === 'file') continue;
+      if (el.closest('[hidden]') || el.type === 'hidden') continue;
       const contenitore = el.closest('.campo, .consenso');
+      if (el instanceof HTMLInputElement && el.type === 'file') {
+        if (el.required && !el.files?.length && contenitore) {
+          mettiErrore(contenitore, 'Carica questo file per continuare.', `errore-${el.name}`);
+          primo ??= el;
+        }
+        continue;
+      }
       if (el instanceof HTMLInputElement && el.type === 'radio') {
         if (gruppiVisti.has(el.name)) continue;
         gruppiVisti.add(el.name);
