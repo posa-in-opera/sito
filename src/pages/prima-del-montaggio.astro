@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import BandaContatti from '../components/BandaContatti.astro';
+import { SITO, ID_AZIENDA } from '../lib/sito';
+
+const titolo = 'Prima del montaggio della scala: come prepararsi | Posa in Opera';
+const descrizione = 'Come preparare casa al montaggio di una scala, gli errori più frequenti da evitare e come si svolge la giornata della squadra. La guida di chi monta scale da 20 anni.';
+
+const schema = {
+  '@type': 'Article',
+  headline: 'Prima del montaggio della scala: come prepararsi',
+  description: descrizione,
+  inLanguage: 'it-IT',
+  author: { '@id': ID_AZIENDA },
+  publisher: { '@id': ID_AZIENDA },
+  mainEntityOfPage: `${SITO}/prima-del-montaggio/`,
+  dateModified: '2026-12-06',
+};
+---
+<Base
+  titolo={titolo}
+  descrizione={descrizione}
+  briciole={[{ nome: 'Home', url: '/' }, { nome: 'Prima del montaggio', url: '/prima-del-montaggio/' }]}
+  schema={[schema]}
+  tipoOg="article"
+>
+  <header class="wrap page-head">
+    <p class="eyebrow eyebrow--lg">Guida</p>
+    <h1 class="h1 h1--page">Prima del montaggio: come prepararsi</h1>
+    <p class="lead">Una scala per interni è come un mobile: va montata in un ambiente finito. Ecco cosa preparare, gli errori che vediamo più spesso e come si svolge la nostra giornata di lavoro.</p>
+  </header>
+
+  <section class="section section--white" aria-labelledby="preparare">
+    <div class="wrap split">
+      <div class="split__intro">
+        <p class="eyebrow">01 — Cosa preparare</p>
+        <h2 class="h2" id="preparare">L'ambiente deve essere finito e vivibile</h2>
+      </div>
+      <div class="stack">
+        <ul class="lista-check">
+          <li><strong>Pavimenti finiti</strong>, sia al piano inferiore sia a quello superiore.</li>
+          <li><strong>Prima mano di imbiancatura</strong> già data sulle pareti.</li>
+          <li><strong>Corrente elettrica</strong> disponibile.</li>
+          <li><strong>Serramenti montati.</strong></li>
+          <li><strong>Zona di montaggio completamente libera</strong> da mobili, scatoloni e altri ingombri.</li>
+          <li><strong>Nessun'altra impresa al lavoro</strong> nella stessa zona durante il montaggio.</li>
+        </ul>
+        <p class="text">L'assistenza muraria resta a carico del cliente: se servono aperture o ripristini, vanno fatti prima del nostro arrivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="errori">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">02 — Errori da evitare</p>
+        <h2 class="h2" id="errori">Cosa vediamo più spesso in cantiere</h2>
+      </div>
+      <div class="griglia-3 griglia-3--stretta">
+        <div class="riquadro">
+          <h3 class="h3">Misure sbagliate</h3>
+          <p class="text">Capita spesso che le misure non siano state prese correttamente. Con l'esperienza troviamo quasi sempre una soluzione per montare comunque la scala, ma il modo più sicuro è farle verificare prima dell'acquisto: su richiesta veniamo a fare il rilievo.</p>
+        </div>
+        <div class="riquadro">
+          <h3 class="h3">Pochi irrigidimenti a muro</h3>
+          <p class="text">Se non si acquistano abbastanza fissaggi di irrigidimento alla parete, la scala può risultare più elastica quando ci si cammina sopra. Conviene controllarlo al momento dell'ordine.</p>
+        </div>
+        <div class="riquadro">
+          <h3 class="h3">Pareti che non si possono forare</h3>
+          <p class="text">Nelle zone di fissaggio a volte non si può forare, per esempio per la presenza di impianti o per il tipo di muratura. Un controllo prima del montaggio evita sorprese.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="giornata">
+    <div class="wrap split">
+      <div class="split__intro">
+        <p class="eyebrow">03 — Il giorno del montaggio</p>
+        <h2 class="h2" id="giornata">Come lavoriamo</h2>
+      </div>
+      <ol class="passi">
+        <li class="passo"><p class="passo__num">8:00</p><h3 class="passo__titolo">Arriviamo in due</h3><p class="passo__testo">Con la scala già a piè d'opera, la squadra arriva di solito verso le 8.</p></li>
+        <li class="passo"><p class="passo__num">Prima di tutto</p><h3 class="passo__titolo">Proteggiamo l'ambiente</h3><p class="passo__testo">Portiamo dentro e posizioniamo le coperture, poi gli attrezzi.</p></li>
+        <li class="passo"><p class="passo__num">In giornata</p><h3 class="passo__titolo">Montiamo</h3><p class="passo__testo">Con attrezzatura pensata per le scale d'arredo, per interni ed esterni. Le scale particolari possono richiedere più giorni.</p></li>
+        <li class="passo"><p class="passo__num">Alla fine</p><h3 class="passo__titolo">Puliamo</h3><p class="passo__testo">Lasciamo l'ambiente come l'abbiamo trovato, con in più la scala.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="squadra">
+    <div class="split">
+      <div class="split__intro">
+        <p class="eyebrow">04 — La squadra</p>
+        <h2 class="h2" id="squadra">Esperienza che si vede</h2>
+      </div>
+      <div class="prose">
+        <p>Ognuno dei nostri capisquadra ha oltre dieci anni di esperienza nel montaggio di scale. Lavoriamo con un'attrezzatura ottimizzata per l'installazione di scale d'arredo per interni ed esterni.</p>
+        <p>Hai una scala da montare? <a href="/richiedi-un-montaggio/">Mandaci foto, planimetria e indirizzo</a>: il preventivo è gratuito.</p>
+      </div>
+    </div>
+  </section>
+
+  <BandaContatti />
+</Base>

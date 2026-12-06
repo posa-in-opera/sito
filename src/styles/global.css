@@ -270,8 +270,8 @@ p { margin: 0; }
 
 /* ---------- Liste di servizio ---------- */
 .lista-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.lista-check li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
-.lista-check li::before { content: ''; width: 14px; height: 14px; margin-top: 6px; background: var(--accent); }
+.lista-check li { position: relative; padding-left: 34px; }
+.lista-check li::before { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; background: var(--accent); }
 .riquadro { background: var(--white); border: 1px solid var(--line-strong); padding: clamp(24px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
 .riquadro--nota { border-left: 6px solid var(--accent); }
 .griglia-3 { display: grid; gap: 24px; }
@@ -385,3 +385,4 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: 3
 .pt-0 { padding-top: 0; }
 .modulo #nota-obbligatori { margin-bottom: 24px; }
 .scelta span { height: 100%; }
+.griglia-3--stretta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) !important; }
