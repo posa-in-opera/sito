@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FaqLista from '../components/FaqLista.astro';
 import IconaChat from '../components/IconaChat.astro';
-import { AZIENDA, faqPer, schemaFaq, schemaServizio, whatsappUrl, haWhatsapp } from '../lib/sito';
+import { AZIENDA, SQUADRE_LETTERE, faqPer, schemaFaq, schemaServizio, whatsappUrl, haWhatsapp } from '../lib/sito';
 
 const faq = faqPer('rivenditori');
 const titolo = 'Montaggio scale per rivenditori e scalifici | Posa in Opera';
@@ -18,7 +18,7 @@ const testoWa = 'Ciao, siamo un rivenditore/scalificio e vorremmo parlare di una
   <header class="wrap page-head">
     <p class="eyebrow eyebrow--lg">Per rivenditori e scalifici</p>
     <h1 class="h1 h1--page">Voi vendete la scala. Noi la portiamo in cantiere e la montiamo.</h1>
-    <p class="lead">{AZIENDA.squadre === 4 ? 'Quattro' : AZIENDA.squadre} squadre specializzate e circa {AZIENDA.anniEsperienza} anni di montaggi, su scale di qualsiasi produttore. Una squadra affidabile per i vostri clienti e i vostri cantieri, dalla merce in arrivo alla scala finita. Ognuno dei nostri capisquadra ha oltre dieci anni di esperienza.</p>
+    <p class="lead">{SQUADRE_LETTERE} squadre specializzate e circa {AZIENDA.anniEsperienza} anni di montaggi, su scale di qualsiasi produttore. Una squadra affidabile per i vostri clienti e i vostri cantieri, dalla merce in arrivo alla scala finita. Ognuno dei nostri capisquadra ha oltre dieci anni di esperienza.</p>
     <div class="btn-row">
       <a href="/richiedi-un-montaggio/" class="btn btn--accent">Presentaci il tuo lavoro →</a>
       <a href={whatsappUrl(testoWa)} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>

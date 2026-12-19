@@ -6,7 +6,7 @@ import BandaContatti from '../components/BandaContatti.astro';
 import IconaChat from '../components/IconaChat.astro';
 import CartaLavoro from '../components/CartaLavoro.astro';
 import fotoHero from '../assets/home/scala-sbalzo-vetro.jpg';
-import { AZIENDA, TIPOLOGIE, faqPer, schemaFaq, getLavori, whatsappUrl, haWhatsapp } from '../lib/sito';
+import { AZIENDA, SQUADRE_LETTERE, TIPOLOGIE, faqPer, schemaFaq, getLavori, whatsappUrl, haWhatsapp } from '../lib/sito';
 
 const faqHome = faqPer('home');
 const lavori = (await getLavori())
@@ -15,14 +15,14 @@ const lavori = (await getLavori())
 ---
 <Base
   titolo="Montaggio scale a Milano e in Lombardia | Posa in Opera"
-  descrizione="Montaggio di scale di ogni tipo e produttore: a chiocciola, a sbalzo, a giorno, in kit. 4 squadre, 20 anni di esperienza, garanzia 12 mesi. Milano e Lombardia."
+  descrizione={`Montaggio di scale di ogni tipo e produttore: a chiocciola, a sbalzo, a giorno, in kit. ${AZIENDA.squadre} squadre, ${AZIENDA.anniEsperienza} anni di esperienza, garanzia ${AZIENDA.garanziaMesi} mesi. Milano e Lombardia.`}
   schema={[schemaFaq(faqHome)]}
 >
   <section class="wrap hero" aria-labelledby="titolo-home">
     <div class="hero__testo">
       <p class="eyebrow eyebrow--lg">01 — Montaggio scale · Milano · Lombardia · Italia</p>
       <h1 class="h1" id="titolo-home">Montiamo scale.<br />Di ogni tipo.</h1>
-      <p class="lead">A rampe, a giorno, a chiocciola, a sbalzo. Di qualsiasi produttore. {AZIENDA.squadre === 4 ? 'Quattro' : AZIENDA.squadre} squadre specializzate, una giornata di lavoro per la maggior parte delle scale. Lavoriamo ogni giorno entro due ore da Milano. Oltre, per cantieri complessi.</p>
+      <p class="lead">A rampe, a giorno, a chiocciola, a sbalzo. Di qualsiasi produttore. {SQUADRE_LETTERE} squadre specializzate, una giornata di lavoro per la maggior parte delle scale. Lavoriamo ogni giorno entro due ore da Milano. Oltre, per cantieri complessi.</p>
       <div class="btn-row">
         <a href="/richiedi-un-montaggio/" class="btn btn--accent">Richiedi un montaggio →</a>
         <a href={whatsappUrl()} class="btn btn--wa" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>

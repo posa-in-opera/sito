@@ -5,6 +5,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const SITO = 'https://posainopera.eu';
 export const AZIENDA = azienda;
 
+const NUMERI = ['Zero', 'Una', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Otto', 'Nove', 'Dieci'];
+/** Numero di squadre in lettere, con l'iniziale maiuscola (es. "Tre"). */
+export const SQUADRE_LETTERE = NUMERI[azienda.squadre] ?? String(azienda.squadre);
+
 export const INDIRIZZO_RIGA = `${azienda.via}, ${azienda.cap} ${azienda.citta} (${azienda.provincia})`;
 
 /** Solo cifre, con prefisso internazionale (es. 393331234567). */
@@ -57,7 +61,7 @@ export function schemaAzienda() {
     name: azienda.nome,
     legalName: azienda.ragioneSociale,
     description:
-      'Impresa di Milano specializzata nel montaggio di scale di ogni tipo e di qualsiasi produttore, per privati, rivenditori e scalifici. Quattro squadre, circa vent\'anni di esperienza, garanzia di 12 mesi sul montaggio.',
+      `Impresa di Milano specializzata nel montaggio di scale di ogni tipo e di qualsiasi produttore, per privati, rivenditori e scalifici. ${SQUADRE_LETTERE} squadre, circa vent'anni di esperienza, garanzia di 12 mesi sul montaggio.`,
     url: `${SITO}/`,
     logo: `${SITO}/logo-posa-in-opera.png`,
     image: `${SITO}/og-posa-in-opera.jpg`,
