@@ -1,6 +1,6 @@
 ---
 import IconaChat from './IconaChat.astro';
-import { AZIENDA, whatsappUrl, haWhatsapp } from '../lib/sito';
+import { AZIENDA, whatsappUrl, haWhatsapp, haTelefono, telHref } from '../lib/sito';
 interface Props { numero?: string; titolo?: string }
 const {
   numero = '',
@@ -17,6 +17,7 @@ const {
     <div class="banda__azioni">
       <a href="/richiedi-un-montaggio/" class="btn btn--accent btn--block">Richiedi un montaggio →</a>
       <a href={whatsappUrl()} class="btn btn--wa btn--block" rel={haWhatsapp ? 'noopener' : undefined}><IconaChat /> Scrivici su WhatsApp</a>
+      {haTelefono && <a href={telHref}>Tel. {AZIENDA.telefono}</a>}
       <a href={`mailto:${AZIENDA.email}`}>{AZIENDA.email}</a>
     </div>
   </div>
