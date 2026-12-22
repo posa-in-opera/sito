@@ -35,7 +35,8 @@ export type Lavoro = CollectionEntry<'lavori'>;
 
 export async function getLavori(): Promise<Lavoro[]> {
   const tutti = await getCollection('lavori');
-  return tutti.sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+  const t = (l: Lavoro) => l.data.data?.getTime() ?? 0;
+  return tutti.sort((a, b) => Number(b.data.inEvidenza) - Number(a.data.inEvidenza) || t(b) - t(a));
 }
 
 export const TIPOLOGIE = [

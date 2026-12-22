@@ -35,9 +35,8 @@ content:
         options:
           values: [Scala a rampe, Scala a giorno, Scala a chiocciola, Scala a sbalzo, Scala in kit, Ringhiera o parapetto, Altro]
       - name: provincia
-        label: Provincia
+        label: Provincia (facoltativa)
         type: string
-        required: true
         description: 'Solo la provincia, es. "Monza e Brianza". Mai l''indirizzo del cliente.'
       - name: descrizione
         label: Una riga di racconto
@@ -45,9 +44,8 @@ content:
         required: true
         description: 'Massimo 220 caratteri, es. "Montata in mezza giornata al terzo piano senza ascensore."'
       - name: data
-        label: Data del montaggio
+        label: Data del montaggio (facoltativa)
         type: date
-        required: true
       - name: foto
         label: Foto principale (scala finita)
         type: image

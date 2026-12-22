@@ -21,9 +21,9 @@ const schemaLista = {
   <header class="wrap page-head">
     <p class="eyebrow eyebrow--lg">Lavori</p>
     <h1 class="h1 h1--page">Scale montate dalle nostre squadre</h1>
-    <p class="lead">Una selezione dei lavori recenti, con tipo di scala e provincia.</p>
+    <p class="lead">Una selezione di scale montate dalle nostre squadre per i nostri clienti: a giorno, a sbalzo, a chiocciola, con soppalco.</p>
   </header>
-  <section class="wrap section" aria-label="Galleria dei lavori">
+  <section class="wrap section pt-0" aria-label="Galleria dei lavori">
     {lavori.length > 0 ? (
       <div class="griglia-lavori">
         {lavori.map((l) => <CartaLavoro lavoro={l} />)}

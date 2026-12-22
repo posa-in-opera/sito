@@ -14,28 +14,29 @@ interface Props { lavoro: Lavoro }
 const { lavoro } = Astro.props;
 const d = lavoro.data;
 const { Content } = await render(lavoro);
-const alt = d.testoAlternativo || `${d.tipologia} montata a ${d.provincia}: ${d.titolo}`;
-const dataIt = d.data.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+const alt = d.testoAlternativo || `${d.titolo}, montaggio di Posa in Opera`;
+const dataIt = d.data ? d.data.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '';
+const etichetta = [d.tipologia, d.provincia, dataIt].filter(Boolean).join(' · ');
 
-const schema = {
+const schema: Record<string, unknown> = {
   '@type': 'CreativeWork',
   name: d.titolo,
   description: d.descrizione,
-  dateCreated: d.data.toISOString().slice(0, 10),
-  locationCreated: { '@type': 'Place', name: d.provincia },
   creator: { '@id': ID_AZIENDA },
   url: `${SITO}/lavori/${lavoro.id}/`,
 };
+if (d.data) schema.dateCreated = d.data.toISOString().slice(0, 10);
+if (d.provincia) schema.locationCreated = { '@type': 'Place', name: d.provincia };
 ---
 <Base
-  titolo={`${d.titolo} · ${d.tipologia}, ${d.provincia} | Posa in Opera`}
-  descrizione={`${d.descrizione} Montaggio di Posa in Opera, ${d.provincia}.`}
+  titolo={`${d.titolo} | Posa in Opera`}
+  descrizione={`${d.descrizione} Montaggio di Posa in Opera${d.provincia ? `, ${d.provincia}` : ''}.`}
   briciole={[{ nome: 'Home', url: '/' }, { nome: 'Lavori', url: '/lavori/' }, { nome: d.titolo, url: `/lavori/${lavoro.id}/` }]}
   schema={[schema]}
   tipoOg="article"
 >
   <article class="wrap section lavoro-dettaglio stack">
-    <p class="eyebrow">{d.tipologia} · {d.provincia} · {dataIt}</p>
+    <p class="eyebrow">{etichetta}</p>
     <h1 class="h1 h1--page">{d.titolo}</h1>
     <p class="lead">{d.descrizione}</p>
 
