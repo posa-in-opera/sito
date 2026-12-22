@@ -62,7 +62,7 @@ export function schemaAzienda() {
     name: azienda.nome,
     legalName: azienda.ragioneSociale,
     description:
-      `Impresa di Milano specializzata nel montaggio di scale di ogni tipo e di qualsiasi produttore, per privati, rivenditori e scalifici. ${SQUADRE_LETTERE} squadre, circa vent'anni di esperienza, garanzia di 12 mesi sul montaggio.`,
+      `Impresa di Milano specializzata nel montaggio di scale di ogni tipo e di qualsiasi produttore, per privati, rivenditori e scalifici. ${SQUADRE_LETTERE} squadre, circa vent'anni di esperienza.`,
     url: `${SITO}/`,
     logo: `${SITO}/logo-posa-in-opera.png`,
     image: `${SITO}/og-posa-in-opera.jpg`,
